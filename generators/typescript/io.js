@@ -11,7 +11,7 @@ const io = {
   run:       (cmd) => { const r = _cp.spawnSync(cmd, { shell: true, stdio: 'inherit' }); process.exit(r.status != null ? r.status : 0); return null; },
   exit:      (code) => { process.exit(code); return null; },
   readFile:  (p) => _fs.readFileSync(String(p), 'utf8'),
-  writeFile: (p, c) => { _fs.writeFileSync(String(p), String(c)); return null; },
+  writeFile: (p) => (c) => { _fs.writeFileSync(String(p), String(c)); return null; },
   tmpFile:   (c) => { const p = _pt.join(_os.tmpdir(), 'nxsc-' + Date.now()); _fs.writeFileSync(p, String(c)); return p; },
   dq:        '"',
   system:    (_) => {

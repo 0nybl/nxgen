@@ -15,9 +15,11 @@ class _Io:
     def exit(self, code): sys.exit(code); return None
     def readFile(self, p):
         with open(str(p)) as f: return f.read()
-    def writeFile(self, p, c):
-        with open(str(p), 'w') as f: f.write(str(c))
-        return None
+    def writeFile(self, p):
+        def _w(c):
+            with open(str(p), 'w') as f: f.write(str(c))
+            return None
+        return _w
     def tmpFile(self, c):
         p = os.path.join(tempfile.gettempdir(), 'nxsc-' + str(int(time.time() * 1000)))
         with open(p, 'w') as f: f.write(str(c))
