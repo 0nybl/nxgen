@@ -2,6 +2,7 @@
 let
   utils = import ../lib/utils.nix;
   types = import ../lib/types.nix;
+  ast = import ../lib/ast.nix;
 
   check = name: got: expected:
     let ok = got == expected;
@@ -55,4 +56,15 @@ in {
   types-union-length = check "types-union-length"
     (toString (builtins.length (types.union [types.int types.str]).types))
     "2";
+
+  ast-int-type    = check "ast-int-type"    (ast.int 5)._type     "lit";
+  ast-int-kind    = check "ast-int-kind"    (ast.int 5).kind      "int";
+  ast-int-value   = check "ast-int-value"   (toString (ast.int 5).value) "5";
+  ast-var-name    = check "ast-var-name"    (ast.var "x").name    "x";
+  ast-binop-op    = check "ast-binop-op"    (ast.binop "+" (ast.int 1) (ast.int 2)).op "+";
+  ast-call-type   = check "ast-call-type"   (ast.call (ast.var "f") [])._type "call";
+  ast-defun-type  = check "ast-defun-type"
+    (ast.defun { name = "f"; args = []; body = []; })._type "defun";
+  ast-module-type = check "ast-module-type"
+    (ast.module { body = []; })._type "module";
 }
