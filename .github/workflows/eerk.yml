@@ -11,7 +11,7 @@ jobs:
   baseline-check:
     runs-on: ubuntu-latest
     env:
-      TEMPLATE_REPO: 0nybl/eerk-baseline
+      TEMPLATE_REPO: 0nybl/eerk-baseline-nix
       BASELINE_TAG: v1
       DRIFT_LABEL: repo-drift
     steps:
