@@ -1,6 +1,7 @@
 { pkgs, self }:
 let
   utils = import ../lib/utils.nix;
+  types = import ../lib/types.nix;
 
   check = name: got: expected:
     let ok = got == expected;
@@ -41,4 +42,17 @@ in {
   utils-escapeStr-backslash = check "utils-escapeStr-backslash"
     (utils.escapeStr ''a\b'')
     ''a\\b'';
+
+  types-int-kind = check "types-int-kind"
+    types.int.kind "int";
+
+  types-list-kind = check "types-list-kind"
+    (types.list types.str).kind "list";
+
+  types-optional-item-kind = check "types-optional-item-kind"
+    (types.optional types.bool).item.kind "bool";
+
+  types-union-length = check "types-union-length"
+    (toString (builtins.length (types.union [types.int types.str]).types))
+    "2";
 }
