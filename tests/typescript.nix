@@ -31,4 +31,36 @@
   ts-expr-lambda  = check "ts-expr-lambda"
     (ts.render (ast.lambda [{ name = "x"; }] (ast.binop "*" (ast.var "x") (ast.int 2))))
     "(x) => (x * 2)";
+
+  ts-stmt-assign = check "ts-stmt-assign"
+    (ts.render (ast.assign "x" (ast.int 1)))
+    "const x = 1;";
+
+  ts-stmt-return = check "ts-stmt-return"
+    (ts.render (ast.return_ (ast.var "x")))
+    "return x;";
+
+  ts-stmt-expr = check "ts-stmt-expr"
+    (ts.render (ast.expr (ast.call (ast.var "console.log") [(ast.str "hi")])))
+    ''console.log("hi");'';
+
+  ts-stmt-throw = check "ts-stmt-throw"
+    (ts.render (ast.throw_ (ast.call (ast.var "Error") [(ast.str "bad")])))
+    ''throw Error("bad");'';
+
+  ts-stmt-if = check "ts-stmt-if"
+    (ts.render (ast.if_ (ast.var "x") [(ast.return_ (ast.int 1))] []))
+    "if (x) {\n    return 1;\n}";
+
+  ts-stmt-if-else = check "ts-stmt-if-else"
+    (ts.render (ast.if_ (ast.var "x") [(ast.return_ (ast.int 1))] [(ast.return_ (ast.int 0))]))
+    "if (x) {\n    return 1;\n} else {\n    return 0;\n}";
+
+  ts-stmt-for = check "ts-stmt-for"
+    (ts.render (ast.for_ "i" (ast.var "xs") [(ast.expr (ast.call (ast.var "f") [(ast.var "i")]))]))
+    "for (const i of xs) {\n    f(i);\n}";
+
+  ts-stmt-while = check "ts-stmt-while"
+    (ts.render (ast.while_ (ast.var "running") [(ast.expr (ast.call (ast.var "tick") []))]))
+    "while (running) {\n    tick();\n}";
 }

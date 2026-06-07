@@ -29,7 +29,7 @@ let
     else throw "typescript: unknown node type: ${node._type}";
 
   renderExpr = import ./expr.nix { inherit utils renderType render; };
-  stmts      = { renderStmt = _: throw "typescript/stmt: not implemented"; renderBody = _: throw "not impl"; };
+  stmts      = import ./stmt.nix { inherit utils render; };
   mod        = { renderDefun = _: throw "typescript/module: not implemented"; renderClass = _: throw "not impl"; renderModule = _: throw "not impl"; };
 in {
   name = "typescript";
