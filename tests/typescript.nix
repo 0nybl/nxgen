@@ -63,4 +63,44 @@
   ts-stmt-while = check "ts-stmt-while"
     (ts.render (ast.while_ (ast.var "running") [(ast.expr (ast.call (ast.var "tick") []))]))
     "while (running) {\n    tick();\n}";
+
+  ts-mod-defun = check "ts-mod-defun"
+    (ts.render (ast.defun {
+      name = "add";
+      args = [{ name = "a"; type = types.int; } { name = "b"; type = types.int; }];
+      returns = types.int;
+      body = [(ast.return_ (ast.binop "+" (ast.var "a") (ast.var "b")))];
+    }))
+    "function add(a: number, b: number): number {\n    return (a + b);\n}";
+
+  ts-mod-interface = check "ts-mod-interface"
+    (ts.render (ast.class_ {
+      name = "Point";
+      fields = [
+        { name = "x"; type = types.float; }
+        { name = "y"; type = types.float; }
+      ];
+    }))
+    "interface Point {\n    x: number;\n    y: number;\n}";
+
+  ts-mod-interface-optional = check "ts-mod-interface-optional"
+    (ts.render (ast.class_ {
+      name = "Config";
+      fields = [{ name = "debug"; type = types.optional types.bool; }];
+    }))
+    "interface Config {\n    debug: boolean | undefined;\n}";
+
+  ts-mod-module = check "ts-mod-module"
+    (ts.render (ast.module {
+      imports = [{ from = "./types"; names = ["User"]; }];
+      body = [
+        (ast.defun {
+          name = "greet";
+          args = [{ name = "name"; type = types.str; }];
+          returns = types.str;
+          body = [(ast.return_ (ast.str "hello"))];
+        })
+      ];
+    }))
+    "import { User } from \"./types\";\n\nfunction greet(name: string): string {\n    return \"hello\";\n}";
 }
