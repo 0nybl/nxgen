@@ -31,4 +31,36 @@
   py-expr-lambda   = check "py-expr-lambda"
     (py.render (ast.lambda [{ name = "x"; } { name = "y"; }] (ast.binop "+" (ast.var "x") (ast.var "y"))))
     "lambda x, y: (x + y)";
+
+  py-stmt-assign = check "py-stmt-assign"
+    (py.render (ast.assign "x" (ast.int 1)))
+    "x = 1";
+
+  py-stmt-return = check "py-stmt-return"
+    (py.render (ast.return_ (ast.var "x")))
+    "return x";
+
+  py-stmt-expr = check "py-stmt-expr"
+    (py.render (ast.expr (ast.call (ast.var "print") [(ast.str "hi")])))
+    ''print("hi")'';
+
+  py-stmt-throw = check "py-stmt-throw"
+    (py.render (ast.throw_ (ast.call (ast.var "ValueError") [(ast.str "bad")])))
+    ''raise ValueError("bad")'';
+
+  py-stmt-if = check "py-stmt-if"
+    (py.render (ast.if_ (ast.var "x") [(ast.return_ (ast.int 1))] []))
+    "if x:\n    return 1";
+
+  py-stmt-if-else = check "py-stmt-if-else"
+    (py.render (ast.if_ (ast.var "x") [(ast.return_ (ast.int 1))] [(ast.return_ (ast.int 0))]))
+    "if x:\n    return 1\nelse:\n    return 0";
+
+  py-stmt-for = check "py-stmt-for"
+    (py.render (ast.for_ "i" (ast.var "xs") [(ast.expr (ast.call (ast.var "print") [(ast.var "i")]))]))
+    "for i in xs:\n    print(i)";
+
+  py-stmt-while = check "py-stmt-while"
+    (py.render (ast.while_ (ast.var "running") [(ast.expr (ast.call (ast.var "tick") []))]))
+    "while running:\n    tick()";
 }

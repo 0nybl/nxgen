@@ -29,7 +29,7 @@ let
     else throw "python: unknown node type: ${node._type}";
 
   renderExpr = import ./expr.nix { inherit utils renderType render; };
-  stmts      = { renderStmt = _: throw "python/stmt: not implemented yet"; renderBody = _: throw "not impl"; };
+  stmts      = import ./stmt.nix { inherit utils render; };
   mod        = { renderDefun = _: throw "python/module: not implemented yet"; renderClass = _: throw "not impl"; renderModule = _: throw "not impl"; };
 in {
   name = "python";
