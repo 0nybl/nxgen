@@ -44,11 +44,19 @@ let
     then "from ${imp.from} import ${utils.joinWith ", " imp.names}"
     else "import ${imp.name}";
 
+  hasClasses = nodes:
+    builtins.any (n: n._type == "class") nodes;
+
   renderModule = node:
     let
-      imps = if node.imports != []
-             then utils.joinLines (map renderImport node.imports) + "\n\n"
-             else "";
-      body = utils.joinLines (map render node.body);
+      userImps   = map renderImport node.imports;
+      autoImps   = if hasClasses node.body
+                   then [ "from dataclasses import dataclass" ]
+                   else [];
+      allImps    = autoImps ++ userImps;
+      imps       = if allImps != []
+                   then utils.joinLines allImps + "\n\n"
+                   else "";
+      body       = utils.joinLines (map render node.body);
     in "${imps}${body}";
 in { inherit renderDefun renderClass renderModule; }

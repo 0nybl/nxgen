@@ -92,7 +92,6 @@
 
   py-mod-module = check "py-mod-module"
     (py.render (ast.module {
-      imports = [{ from = "dataclasses"; names = ["dataclass"]; }];
       body = [
         (ast.class_ {
           name = "Point";
@@ -101,4 +100,16 @@
       ];
     }))
     "from dataclasses import dataclass\n\n@dataclass\nclass Point:\n    x: int";
+
+  py-mod-module-extra-import = check "py-mod-module-extra-import"
+    (py.render (ast.module {
+      imports = [{ from = "typing"; names = ["List"]; }];
+      body = [
+        (ast.class_ {
+          name = "Items";
+          fields = [{ name = "xs"; type = types.list types.str; }];
+        })
+      ];
+    }))
+    "from dataclasses import dataclass\nfrom typing import List\n\n@dataclass\nclass Items:\n    xs: list[str]";
 }
