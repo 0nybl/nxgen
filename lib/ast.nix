@@ -15,12 +15,12 @@
   attr    = obj: field:        { _type = "attr";    inherit obj field; };
   index   = obj: i:            { _type = "index";   inherit obj i; };
   lambda  = args: body:        { _type = "lambda";  inherit args body; };
-  ternary = cond: thenbr: elsebr: { _type = "ternary"; "then" = thenbr; "else" = elsebr; inherit cond; };
+  ternary = cond: then_: else_: { _type = "ternary"; cond = cond; then_ = then_; else_ = else_; };
 
   # Statements
   assign  = name: value:           { _type = "assign";    inherit name value; };
   return_ = value:                 { _type = "return";    inherit value; };
-  if_     = cond: thenbr: elsebr:     { _type = "if";        "then" = thenbr; "else" = elsebr; inherit cond; };
+  if_     = cond: then_: else_:     { _type = "if";        cond = cond; then_ = then_; else_ = else_; };
   for_    = var: iter: body:       { _type = "for";       inherit var iter body; };
   while_  = cond: body:            { _type = "while";     inherit cond body; };
   expr    = stmt:                  { _type = "expr_stmt"; inherit stmt; };
