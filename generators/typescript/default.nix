@@ -1,10 +1,11 @@
 # generators/typescript/default.nix
 # @todo: support async/await nodes (async_def, await_)
 # @todo: emit "// unsupported node: <type>" comment instead of throw for unknown types
-{ ast, types, pkgs, lib }:
+{ ast, types, pkgs, lib, io ? true }:
 let
   utils      = import ../../lib/utils.nix;
   renderType = import ./types.nix { inherit utils; };
+  ioPreamble = if io then builtins.readFile ./io.js else "";
 
   render = node:
     if node._type == "lit"       then renderExpr node
@@ -35,9 +36,14 @@ let
     inherit utils renderType render;
     renderBody = stmts.renderBody;
   };
+  renderPublic = node:
+    if node._type == "module" && io
+    then ioPreamble + "\n" + render node
+    else render node;
 in {
   name = "typescript";
-  inherit render renderType;
+  render = renderPublic;
+  inherit renderType;
   renderFile = { node, name }:
-    pkgs.writeTextFile { inherit name; text = render node; };
+    pkgs.writeTextFile { inherit name; text = renderPublic node; };
 }
