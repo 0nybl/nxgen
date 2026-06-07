@@ -40,4 +40,5 @@ in
     ast-module-type           = check "ast-module-type"           (ast.module { body = []; })._type          "module";
   } //
   (import ./python.nix { inherit pkgs ast types py check; }) //
-  (import ./typescript.nix { inherit pkgs ast types ts check; })
+  (import ./typescript.nix { inherit pkgs ast types ts check; }) //
+  (import ./integration.nix { inherit pkgs self check; })
