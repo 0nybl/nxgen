@@ -26,7 +26,19 @@ in {
     (utils.joinWith ", " ["x" "y" "z"])
     "x, y, z";
 
-  utils-escapeStr = check "utils-escapeStr"
+  utils-escapeStr-quote  = check "utils-escapeStr-quote"
     (utils.escapeStr ''say "hi"'')
     ''say \"hi\"'';
+
+  utils-escapeStr-newline = check "utils-escapeStr-newline"
+    (utils.escapeStr "line1\nline2")
+    ''line1\nline2'';
+
+  utils-escapeStr-tab = check "utils-escapeStr-tab"
+    (utils.escapeStr "a\tb")
+    ''a\tb'';
+
+  utils-escapeStr-backslash = check "utils-escapeStr-backslash"
+    (utils.escapeStr ''a\b'')
+    ''a\\b'';
 }
