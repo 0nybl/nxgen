@@ -16,6 +16,7 @@ let
     else if node._type == "index"     then renderExpr node
     else if node._type == "lambda"    then renderExpr node
     else if node._type == "ternary"   then renderExpr node
+    else if node._type == "let"        then stmts.renderStmt node
     else if node._type == "assign"    then stmts.renderStmt node
     else if node._type == "return"    then stmts.renderStmt node
     else if node._type == "expr_stmt" then stmts.renderStmt node

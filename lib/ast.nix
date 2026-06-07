@@ -18,6 +18,7 @@
   ternary = cond: then_: else_: { _type = "ternary"; cond = cond; then_ = then_; else_ = else_; };
 
   # Statements
+  let_    = name: value:           { _type = "let";       inherit name value; };
   assign  = name: value:           { _type = "assign";    inherit name value; };
   return_ = value:                 { _type = "return";    inherit value; };
   if_     = cond: then_: else_:     { _type = "if";        cond = cond; then_ = then_; else_ = else_; };

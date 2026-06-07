@@ -48,9 +48,17 @@
     (py.render (ast.throw_ (ast.call (ast.var "ValueError") [(ast.str "bad")])))
     ''raise ValueError("bad")'';
 
+  py-stmt-let = check "py-stmt-let"
+    (py.render (ast.let_ "x" (ast.int 1)))
+    "x = 1";
+
   py-stmt-if = check "py-stmt-if"
     (py.render (ast.if_ (ast.var "x") [(ast.return_ (ast.int 1))] []))
     "if x:\n    return 1";
+
+  py-stmt-if-binop = check "py-stmt-if-binop"
+    (py.render (ast.if_ (ast.binop ">" (ast.var "n") (ast.int 0)) [(ast.return_ (ast.int 1))] []))
+    "if n > 0:\n    return 1";
 
   py-stmt-if-else = check "py-stmt-if-else"
     (py.render (ast.if_ (ast.var "x") [(ast.return_ (ast.int 1))] [(ast.return_ (ast.int 0))]))

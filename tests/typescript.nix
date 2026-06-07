@@ -32,9 +32,13 @@
     (ts.render (ast.lambda [{ name = "x"; }] (ast.binop "*" (ast.var "x") (ast.int 2))))
     "(x) => (x * 2)";
 
+  ts-stmt-let = check "ts-stmt-let"
+    (ts.render (ast.let_ "x" (ast.int 1)))
+    "let x = 1;";
+
   ts-stmt-assign = check "ts-stmt-assign"
     (ts.render (ast.assign "x" (ast.int 1)))
-    "const x = 1;";
+    "x = 1;";
 
   ts-stmt-return = check "ts-stmt-return"
     (ts.render (ast.return_ (ast.var "x")))
