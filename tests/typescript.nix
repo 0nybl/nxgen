@@ -12,4 +12,23 @@
   ts-type-optional = check "ts-type-optional" (ts.renderType (types.optional types.str)) "string | undefined";
   ts-type-union    = check "ts-type-union"    (ts.renderType (types.union [types.int types.str])) "number | string";
   ts-type-custom   = check "ts-type-custom"   (ts.renderType (types.custom "User")) "User";
+
+  ts-expr-int     = check "ts-expr-int"     (ts.render (ast.int 42))                    "42";
+  ts-expr-float   = check "ts-expr-float"   (ts.render (ast.float 3.14))               "3.14";
+  ts-expr-str     = check "ts-expr-str"     (ts.render (ast.str "hi"))                 ''"hi"'';
+  ts-expr-bool-t  = check "ts-expr-bool-t"  (ts.render (ast.bool true))               "true";
+  ts-expr-bool-f  = check "ts-expr-bool-f"  (ts.render (ast.bool false))              "false";
+  ts-expr-null    = check "ts-expr-null"    (ts.render ast.null)                       "null";
+  ts-expr-list    = check "ts-expr-list"    (ts.render (ast.list [(ast.int 1) (ast.int 2)])) "[1, 2]";
+  ts-expr-var     = check "ts-expr-var"     (ts.render (ast.var "x"))                 "x";
+  ts-expr-binop   = check "ts-expr-binop"   (ts.render (ast.binop "+" (ast.int 1) (ast.int 2))) "(1 + 2)";
+  ts-expr-call    = check "ts-expr-call"    (ts.render (ast.call (ast.var "f") [(ast.int 1)])) "f(1)";
+  ts-expr-attr    = check "ts-expr-attr"    (ts.render (ast.attr (ast.var "obj") "field")) "obj.field";
+  ts-expr-index   = check "ts-expr-index"   (ts.render (ast.index (ast.var "xs") (ast.int 0))) "xs[0]";
+  ts-expr-ternary = check "ts-expr-ternary"
+    (ts.render (ast.ternary (ast.var "ok") (ast.int 1) (ast.int 0)))
+    "ok ? 1 : 0";
+  ts-expr-lambda  = check "ts-expr-lambda"
+    (ts.render (ast.lambda [{ name = "x"; }] (ast.binop "*" (ast.var "x") (ast.int 2))))
+    "(x) => (x * 2)";
 }
