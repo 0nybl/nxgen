@@ -63,4 +63,42 @@
   py-stmt-while = check "py-stmt-while"
     (py.render (ast.while_ (ast.var "running") [(ast.expr (ast.call (ast.var "tick") []))]))
     "while running:\n    tick()";
+
+  py-mod-defun-simple = check "py-mod-defun-simple"
+    (py.render (ast.defun {
+      name = "add";
+      args = [{ name = "a"; type = types.int; } { name = "b"; type = types.int; }];
+      returns = types.int;
+      body = [(ast.return_ (ast.binop "+" (ast.var "a") (ast.var "b")))];
+    }))
+    "def add(a: int, b: int) -> int:\n    return (a + b)";
+
+  py-mod-class-fields = check "py-mod-class-fields"
+    (py.render (ast.class_ {
+      name = "Point";
+      fields = [
+        { name = "x"; type = types.float; }
+        { name = "y"; type = types.float; }
+      ];
+    }))
+    "@dataclass\nclass Point:\n    x: float\n    y: float";
+
+  py-mod-class-with-default = check "py-mod-class-with-default"
+    (py.render (ast.class_ {
+      name = "Config";
+      fields = [{ name = "debug"; type = types.bool; default = ast.bool false; }];
+    }))
+    "@dataclass\nclass Config:\n    debug: bool = False";
+
+  py-mod-module = check "py-mod-module"
+    (py.render (ast.module {
+      imports = [{ from = "dataclasses"; names = ["dataclass"]; }];
+      body = [
+        (ast.class_ {
+          name = "Point";
+          fields = [{ name = "x"; type = types.int; }];
+        })
+      ];
+    }))
+    "from dataclasses import dataclass\n\n@dataclass\nclass Point:\n    x: int";
 }

@@ -30,7 +30,10 @@ let
 
   renderExpr = import ./expr.nix { inherit utils renderType render; };
   stmts      = import ./stmt.nix { inherit utils render; };
-  mod        = { renderDefun = _: throw "python/module: not implemented yet"; renderClass = _: throw "not impl"; renderModule = _: throw "not impl"; };
+  mod        = import ./module.nix {
+    inherit utils renderType render;
+    renderBody = stmts.renderBody;
+  };
 in {
   name = "python";
   inherit render renderType;
