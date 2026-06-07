@@ -4,6 +4,7 @@ let
   types = import ../lib/types.nix;
   ast   = import ../lib/ast.nix;
   py    = self.generators.python { inherit ast types pkgs; lib = pkgs.lib; };
+  ts    = self.generators.typescript { inherit ast types pkgs; lib = pkgs.lib; };
 
   check = name: got: expected:
     let ok = got == expected;
@@ -38,4 +39,5 @@ in
     ast-defun-type            = check "ast-defun-type"            (ast.defun { name = "f"; args = []; body = []; })._type "defun";
     ast-module-type           = check "ast-module-type"           (ast.module { body = []; })._type          "module";
   } //
-  (import ./python.nix { inherit pkgs ast types py check; })
+  (import ./python.nix { inherit pkgs ast types py check; }) //
+  (import ./typescript.nix { inherit pkgs ast types ts check; })
