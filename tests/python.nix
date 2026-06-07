@@ -11,4 +11,24 @@
   py-type-optional = check "py-type-optional" (py.renderType (types.optional types.str)) "Optional[str]";
   py-type-union    = check "py-type-union"    (py.renderType (types.union [types.int types.str])) "int | str";
   py-type-custom   = check "py-type-custom"   (py.renderType (types.custom "MyClass")) "MyClass";
+
+  py-expr-int-lit  = check "py-expr-int-lit"  (py.render (ast.int 42))           "42";
+  py-expr-float    = check "py-expr-float"    (py.render (ast.float 3.14))       "3.14";
+  py-expr-str-lit  = check "py-expr-str-lit"  (py.render (ast.str "hi"))         ''"hi"'';
+  py-expr-bool-t   = check "py-expr-bool-t"   (py.render (ast.bool true))        "True";
+  py-expr-bool-f   = check "py-expr-bool-f"   (py.render (ast.bool false))       "False";
+  py-expr-null     = check "py-expr-null"     (py.render ast.null)               "None";
+  py-expr-list     = check "py-expr-list"     (py.render (ast.list [(ast.int 1) (ast.int 2)])) "[1, 2]";
+  py-expr-var      = check "py-expr-var"      (py.render (ast.var "x"))          "x";
+  py-expr-binop    = check "py-expr-binop"    (py.render (ast.binop "+" (ast.int 1) (ast.int 2))) "(1 + 2)";
+  py-expr-unop     = check "py-expr-unop"     (py.render (ast.unop "-" (ast.int 1)))              "(-1)";
+  py-expr-call     = check "py-expr-call"     (py.render (ast.call (ast.var "f") [(ast.int 1) (ast.int 2)])) "f(1, 2)";
+  py-expr-attr     = check "py-expr-attr"     (py.render (ast.attr (ast.var "obj") "field"))      "obj.field";
+  py-expr-index    = check "py-expr-index"    (py.render (ast.index (ast.var "xs") (ast.int 0)))  "xs[0]";
+  py-expr-ternary  = check "py-expr-ternary"
+    (py.render (ast.ternary (ast.var "cond") (ast.int 1) (ast.int 2)))
+    "1 if cond else 2";
+  py-expr-lambda   = check "py-expr-lambda"
+    (py.render (ast.lambda [{ name = "x"; } { name = "y"; }] (ast.binop "+" (ast.var "x") (ast.var "y"))))
+    "lambda x, y: (x + y)";
 }
